@@ -1,0 +1,398 @@
+/* RESET BÁSICO */
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/* HEADER */
+header {
+    background: #4DB7FF;
+    color: white;
+    width: 100%;
+}
+
+/* TÍTULO DO HEADER */
+header .titulo {
+    padding: 10px 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* NAVBAR */
+nav {
+    margin: 0;
+    padding-top: 10px;
+    box-shadow: none;
+}
+
+/* REMOVE ESPAÇO ENTRE HEADER E NAV */
+header h5,
+header span {
+    margin: 0;
+}
+
+/* CONTEÚDO PRINCIPAL */
+main {
+    padding-top: 40px;
+    padding-bottom: 80px;
+}
+
+/* FOOTER FIXO */
+footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: #263238;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+}
+
+
+    /* Estilo para manter a linha limpa e sem itálico */
+    .item-link-clean {
+        display: block !important;
+        padding: 10px 20px 10px 72px !important;
+        color: inherit !important;
+        text-decoration: none !important;
+        font-style: normal !important;
+    }
+
+    .item-link-clean p, .item-link-clean span {
+        font-style: normal !important;
+    }
+
+    /* Efeito para o item Inativo */
+    .item-inativo {
+        background-color: #f5f5f5 !important; /* Fundo cinza claro */
+        opacity: 0.6;
+    }
+
+    .item-inativo .title {
+        text-decoration: line-through; /* Risca o nome do item */
+        color: #9e9e9e !important;
+    }
+
+    /* Permite que o botão de reativar funcione mesmo em áreas desativadas */
+    .btn-reativar {
+        pointer-events: auto !important;
+        z-index: 10;
+    }
+
+/* GARANTE QUE NÃO FIQUE COBERTO PELO FOOTER
+body {
+  /*  padding-bottom: 60px;
+}
+
+
+
+/*
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 999;
+}
+/*
+main {
+    padding-top: 120px; /* Ajuste conforme altura da header
+}*/
+
+
+/*
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/* HEADER FIXO
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+/* NAVBAR FIXA ABAIXO DO HEADER
+nav {
+    position: fixed;
+    top: 60px; /* altura do header
+    width: 100%;
+    z-index: 999;
+}
+
+/* FOOTER FIXO
+footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+/* CONTEÚDO CENTRAL ROLÁVEL
+.conteudo-principal {
+    margin-top: 140px;  /* header + nav
+    margin-bottom: 70px; /* espaço pro footer
+}
+
+*/
+
+/* ---- Variáveis de altura (ajuste se quiser) ---- */
+:root{
+    --header-height: 56px;   /* altura do header */
+    --nav-height: 56px;      /* altura do nav (Materialize padrão) */
+    --footer-height: 56px;   /* altura do footer */
+  }
+
+
+  nav {
+    position: fixed;
+    top: 0px; /* altura do header*/
+    width: 100%;
+    z-index: 999;
+}
+
+  body {
+    margin: 0;
+    padding: 0;
+}
+
+/* HEADER FIXO*/
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+
+
+  /* Header fixo */
+  .app-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    background: #4DB7FF;
+    z-index: 1030;
+    box-shadow: none;
+  }
+
+  /* Pequena formatação do título */
+  .app-header .brand-title {
+    display: block;
+    color: white;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  /* Navbar fixo abaixo do header */
+  .app-nav {
+    position: fixed;
+    top: calc(var(--header-height));
+    left: 0;
+    right: 0;
+    height: var(--nav-height);
+    z-index: 1025;
+  }
+
+  /* Remover margens padrão do nav wrapper para alinhamento */
+  .app-nav .nav-wrapper {
+    height: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Footer fixo
+  .app-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--footer-height);
+    background: #e0e0e0;
+    z-index: 1010;
+    display: flex;
+    align-items: center;
+  }*/
+
+  /* Altura da navbar */
+nav {
+    height: 60px; /* ajuste conforme desejar */
+    line-height: 60px; /* alinha verticalmente o conteúdo */
+}
+
+/* Logo na navbar */
+nav .brand-logo img {
+    height: 40px; /* ajuste conforme desejar */
+    width: auto;
+}
+
+/* Centraliza perfeitamente */
+nav .brand-logo.left {
+    margin-left: 50px;
+    top: 5%;
+    /*transform: translateY(-50%); */
+}
+
+
+  .section center img{
+    height: 20px;
+  }
+
+  footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+.textname{
+   font-size: 12px;
+   color: black;
+   padding: 0;
+}
+
+.textemail{
+    font-size: 12px;
+   color: black;
+   padding: 0;
+}
+
+
+.fixed-bottom-menu {
+    position: fixed;
+    bottom: 50px; /* fica logo acima do footer existente*/
+    /*left: 0;
+    border-radius: 50%;
+    height: 50px;
+    width: 50px;
+   /*- background: #4DB7FF;
+    padding: 10px 0;
+    text-align: center;
+    z-index: 999;*/
+}
+
+.fixed-bottom-menu a {
+    color: white;
+    font-size: 16px;
+}
+
+
+.footer-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* distribui esquerda / centro / direita */
+    z-index: 999;
+}
+
+/* Centraliza realmente o conteúdo do meio */
+.footer-center {
+    flex-grow: 1;
+    text-align: center;
+    pointer-events: none; /* evita desalinhar ao clicar */
+}
+
+.footer-center span {
+    pointer-events: auto;
+}
+
+.footer-right a {
+    font-size: 16px;
+}
+
+/* Evita conteúdo cobrir o footer */
+body {
+    padding-bottom: 70px;
+}
+
+
+
+  /* Main: apenas esta área rola */
+  .app-main {
+    /* espaço superior = header + nav; inferior = footer */
+    margin-top: calc(var(--header-height) + var(--nav-height));
+    margin-bottom: calc(var(--footer-height));
+    padding: 20px;
+    box-sizing: border-box;
+
+    /* alternativa para controlar o scroll do conteúdo */
+    min-height: calc(100vh - (var(--header-height) + var(--nav-height) + var(--footer-height)));
+    overflow-y: auto;
+  }
+
+
+   /* Ajustes mobile: se header/navegacao precisarem mudar */
+  @media (max-width: 600px) {
+    :root{
+      --header-height: 48px;
+      --nav-height: 48px;
+      --footer-height: 56px;
+    }
+
+    .app-header .brand-title{ font-size: 1rem; }
+  }
+
+  @media only screen and (max-width: 600px) {
+    nav .brand-logo img {
+        height: 25px;
+    }
+    nav {
+        height: 50px;
+        line-height: 50px;
+    }
+
+    /* Estilo para o item inativado */
+.inativado {
+    opacity: 0.6; /* Deixa o item levemente transparente */
+    background-color: #f7f7f7 !important;
+}
+
+/* Garante que o botão desabilitado fique visualmente inativo */
+.btn-small.disabled, .btn.disabled, .btn-large.disabled {
+    pointer-events: none; /* Impede cliques */
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+}
+
+
+/* Container da Busca */
+.search-sticky-container {
+    position: -webkit-sticky; /* Suporte para Safari */
+    position: sticky;
+    top: 64px; /* A exata altura da sua Navbar do Potato-Pro */
+    z-index: 998; /* Fica acima da lista, mas abaixo de modais */
+    background-color: #e3f2fd !important; /* Cor sólida para não ficar transparente */
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); /* Sombra para dar profundidade */
+    border-bottom: 2px solid #2196f3;
+}
+
+/* Espaçamento para a lista não começar "colada" */
+.collection {
+    margin-top: 15px !important;
+    border: none !important;
+}
+
+/* Efeito visual para os itens da lista */
+.item-hover-effect:hover {
+    background-color: #f5f5f5;
+    transition: 0.3s;
+}
+
+.search-sticky-container {
+    position: sticky;
+    top: 64px;
+    z-index: 997;
+    background-color: #e3f2fd !important; /* Cor sólida */
+    padding: 10px 0;
+    border-bottom: 2px solid #2196f3; /* Linha sutil para separar da lista */
+}
