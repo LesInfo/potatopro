@@ -24,6 +24,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
 }*/
 
+/*
+
+
 
 // Função para configurar o Formulário Único como EDIÇÃO
 function prepararEdicao(id, codref, nome, desc, imagem) {
@@ -140,4 +143,14 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 });
+
+*/
+
+// Função SlideOut do Sidebar
+  document.addEventListener('DOMContentLoaded', function() {
+    // Pega o elemento 'slide-out' e inicializa o Sidenav
+    var elems = document.querySelectorAll('.sidenav');
+    var instances = M.Sidenav.init(elems, {});
+    // O segundo argumento é para opções (ex: 'edge', 'draggable', etc.)
+  });
 

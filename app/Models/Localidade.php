@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+
 
 class Localidade extends Model
 {
@@ -13,10 +15,16 @@ class Localidade extends Model
      *
      * @var list<string>
      */
+
+     use HasFactory;
+
+     protected $table = 'localidades';
+
     protected $fillable = [
-        'nome',
-        'endereco',
-        'latitude',
-        'longitude',
+        'uf',
+        'municipio',
+        'descricao',
+        'status',
+
     ];
 }

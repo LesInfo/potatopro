@@ -396,3 +396,24 @@ body {
     padding: 10px 0;
     border-bottom: 2px solid #2196f3; /* Linha sutil para separar da lista */
 }
+
+/*Força o select original a aparecer se o Materialize falhar*/
+    select {
+        display: block !important;
+        background-color: #fff !important;
+        border: 1px solid #9e9e9e !important;
+        height: 3rem !important;
+    }
+
+    /* Indica que a linha é um botão */
+    .linha-editavel {
+        cursor: pointer;
+    }
+    /* Muda a cor ao passar o mouse para dar feedback */
+    .linha-editavel:hover {
+        background-color: #f0f4f8 !important;
+    }
+    /* Garante que o cursor volte ao normal sobre o botão de lixeira */
+    .btn-delete-area {
+        cursor: default;
+    }

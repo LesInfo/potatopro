@@ -1,18 +1,3 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>@yield('title', 'Sistema')</title>
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <!--<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">-->
-    <link rel="stylesheet" href="{{ asset('css/materialize.min.css') }}">
-
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-
-
-</head>
 
 <nav class="light-blue darken-4">
 
@@ -69,8 +54,38 @@
       </div>
     </li>
     <li><a href="{{ route('usuarios.main') }}" class="waves-effect">Usuários</a></li>
-    <li><a href="#!" class="waves-effect">Produtores</a></li>
     <li><a href="{{ route('cultivares.main') }}" class="waves-effect">Cultivares</a></li>
+    <li><a href="{{ route('localidades.main') }}" class="waves-effect">Localidades</a></li>
+    <li><a href="{{ route('funcionarios.main') }}" class="waves-effect">Funcionários</a></li>
+    <li><a href="{{ route('colheitas.main') }}" class="waves-effect">Colheitas</a></li>
+    <li class="no-padding">
+        <ul class="collapsible collapsible-accordion">
+            <li>
+                <a class="collapsible-header waves-effect" style="padding: 0 32px;">
+                    Logística <i class="material-icons right" style="margin-right:0;">arrow_drop_down</i>
+                </a>
+                <div class="collapsible-body">
+                    <ul>
+                        <li>
+                            <a href="{{ route('logisticas.main') }}" class="waves-effect" style="padding-left: 50px;">
+                                <i class="material-icons tiny">assignment</i>Lançamentos
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('veiculos.main') }}" class="waves-effect" style="padding-left: 50px;">
+                                <i class="material-icons tiny">directions_bus</i>Cadastro de Veículos
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+        </ul>
+    </li>
+
+    <li><a href="{{ route('logisticas.main') }}" class="waves-effect">Logística</a></li>
+    <li><a href="{{ route('relatorios.main') }}" class="waves-effect">Relatórios Gerenciais</a></li>
+
+
     <li><div class="divider"></div></li>
    <!-- <li><a href="#!" class="waves-effect"><i class="material-icons">cloud</i>Web-Service</a></li>
     <li><a href="#!" class="waves-effect">Blog</a></li>
@@ -83,18 +98,7 @@
 
   </div>
 
+<script src="{{asset('js/materialize.min.js')}}"></script>
+<script src="{{asset('js/app.js')}}"></script>
 
-  <script rel="stylesheet" href="{{ asset('css/materialize.min.css') }}">
 
-  </script>
-
-  <script src="{{asset('js/materialize.min.js')}}"></script>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      // Pega o elemento 'slide-out' e inicializa o Sidenav
-      var elems = document.querySelectorAll('.sidenav');
-      var instances = M.Sidenav.init(elems, {});
-      // O segundo argumento é para opções (ex: 'edge', 'draggable', etc.)
-    });
-  </script>

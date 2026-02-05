@@ -36,11 +36,17 @@ class CultivarController extends Controller
     }
 */
 
+/*
+
 public function index(Request $request)
 {
     $page = $request->current_page ?? 1;
 
     $query = Cultivar::query();
+
+    // O withCount cria uma propriedade chamada 'colheitas_count' em cada objeto
+    $cultivares = Cultivar::withCount('colheitas')->get();
+    return view('cultivares.main', compact('cultivares'));
 
     // Se o switch estiver marcado, ele traz tudo. Se não, apenas status = 1.
     if (!$request->has('incluir_inativos') || $request->incluir_inativos == 0) {
@@ -58,8 +64,28 @@ public function index(Request $request)
 
     // RETORNO CORRETO: Chama a main que você mencionou
     return view('cultivares.main', compact('cultivares'));
-}
+}*/
 
+
+public function index(Request $request)
+{
+    // 1. Iniciamos a query com o contador de vínculos (regra do orientador)
+    $query = Cultivar::withCount('colheitas');
+
+    // 2. Lógica do Switch: Se NÃO marcar "incluir_inativos", filtramos apenas status = 1
+    if (!$request->has('incluir_inativos') || $request->incluir_inativos == '0') {
+        $query->where('status', 1);
+    }
+
+    // 3. Ordenação (Melhor por nome para facilitar a busca)
+    $query->orderBy('nome', 'asc');
+
+    // 4. Executa a busca (Pode usar get() ou paginate(10))
+    $cultivares = $query->get();
+
+    // 5. Único retorno para a sua view main
+    return view('cultivares.main', compact('cultivares'));
+}
 
 
     // EDITAR
@@ -131,8 +157,16 @@ public function index(Request $request)
 
         return redirect()->route('cultivares.main')->with('status_mensagem', 'Excluído com sucesso!');
 
-    } catch (\Exception $e) {
-        return redirect()->back()->with('status_mensagem', 'Erro ao excluir.');
+   /* } catch (\Exception $e) {
+        return redirect()->back()->with('status_mensagem', 'Erro ao excluir.');*/
+    } catch (\Illuminate\Database\QueryException $e) {
+        // O código 23000 é o padrão do SQL para violação de integridade (Restrict)
+        if ($e->getCode() === "23000" || str_contains($e->getMessage(), '1451')) {
+            return redirect()->back()->with('error_restrict', 'Ação bloqueada! Este registro está vinculado a colheitas e não pode ser removido do banco de dados.');
+        }
+
+       // return redirect()->back()->with('error', 'Ocorreu um erro inesperado ao tentar excluir.');
+    
     }
 }
 
@@ -158,7 +192,28 @@ public function index(Request $request)
 
             // 3. SALVA O NOME NO BANCO (Isso preenche a coluna 'imagem')
             $item->imagem = $nomeImagem;
+
+
         }
+/*
+        if ($request->foto_capturada) {
+            $img = $request->foto_capturada;
+            $img = str_replace('data:image/jpeg;base64,', '', $img);
+            $img = str_replace(' ', '+', $img);
+            $nomeArquivo = 'cultivar_' . time() . '.jpg';
+            
+            // Salva o arquivo na pasta storage
+            ///\Storage::disk('public')->put('cultivares/' . $nomeArquivo, base64_decode($img));
+            
+          // Define o caminho físico da pasta dentro do seu projeto
+// $caminho = public_path('storage/cultivares/' . $nomeArquivo);
+          $caminho = public_path('img/' . $nomeArquivo);
+
+// Salva o arquivo decodificado direto na pasta
+file_put_contents($caminho, base64_decode($img));
+
+            $dados['foto'] = $nomeArquivo;
+        }*/
 
         $item->save(); // Aqui ele envia tudo para o MySQL
         return redirect()->route('cultivares.main')->with('status_mensagem', 'Salvo com sucesso!');

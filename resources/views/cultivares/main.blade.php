@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-      @include('cultivares.lista')
+      @include('cultivares.index')
 @endsection
 
 @if(session('status_mensagem'))
